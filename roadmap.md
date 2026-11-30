@@ -78,6 +78,7 @@
 # Photography gallery
 - [x] Remove the public photography gallery page and home-page entry point
 - [x] Remove photography gallery management from the admin menu
-- [ ] Delete previously uploaded gallery records and their corresponding stored image files
-- [ ] Verify gallery access and uploads are no longer available
+- [x] Delete the 11 previously uploaded gallery database records
+- [x] Verify the home-page button is gone and `/gallery` is unavailable
+- [ ] Remove the 11 orphaned image files from portfolio storage (blocked: an authenticated admin storage session is unavailable)
 

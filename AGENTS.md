@@ -19,4 +19,4 @@
 - Keep full site settings admin-only because public pages do not need direct access to that row.
 - Limit public contact submissions to validated name, email, and message fields to protect inbox integrity.
 - Keep raw portfolio storage reads admin-only because public pages use signed image URLs.
-- Keep the photography-gallery database table dormant while its public page and admin management routes are removed, so the feature can be restored without retaining user-uploaded gallery photos.
+- Keep the photography-gallery database table dormant and empty while its public page and admin management routes are removed, so the feature can be restored without affecting project galleries.
