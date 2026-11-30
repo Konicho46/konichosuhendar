@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, FileText } from "lucide-react";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import { ProjectsSection } from "@/components/site/ProjectsSection";
