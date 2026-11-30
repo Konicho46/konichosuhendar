@@ -64,10 +64,10 @@
 
 # Titled project slider and page transitions
 
-- [ ] Add image upload and short title per slide in the CMS, preserving existing images
-- [ ] Render a swipeable, keyboard-accessible titled carousel in Design Process
-- [ ] Animate home-to-project navigation with simultaneous horizontal page movement
-- [ ] Verify authenticated slide editing and public navigation
+- [x] Add image upload and short title per slide in the CMS, preserving existing images
+- [x] Render a swipeable, keyboard-accessible titled carousel in Design Process
+- [x] Animate home-to-project navigation with simultaneous horizontal page movement
+- [ ] Verify authenticated slide editing and public navigation (blocked: authenticated admin session unavailable)
 
 # Selected security fixes
 
