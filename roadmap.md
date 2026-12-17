@@ -82,3 +82,8 @@
 - [x] Verify the home-page button is gone and `/gallery` is unavailable
 - [ ] Remove the 11 orphaned image files from portfolio storage (blocked: an authenticated admin storage session is unavailable)
 
+# CMS resume replacement
+- [ ] Add an admin About field to upload a replacement PDF resume
+- [ ] Store the active resume reference and use it for the public resume button
+- [ ] Review the newly uploaded resume PDF and verify the replacement flow
+
