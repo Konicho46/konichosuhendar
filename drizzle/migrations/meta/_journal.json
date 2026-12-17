@@ -29,6 +29,13 @@
       "when": 1795588983682,
       "tag": "0003_limit_gallery_table_access",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797521139891,
+      "tag": "0004_restrict_profile_public_access",
+      "breakpoints": true
     }
   ]
 }

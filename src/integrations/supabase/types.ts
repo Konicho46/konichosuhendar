@@ -22,6 +22,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -51,6 +52,7 @@ export type Database = {
           start_date: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company: string
           created_at?: string
@@ -88,6 +90,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -123,6 +126,7 @@ export type Database = {
           profile_image_url: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string
           email?: string
@@ -157,6 +161,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -187,6 +192,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           caption?: string
@@ -254,6 +260,7 @@ export type Database = {
           updated_at: string
           year: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           client?: string
@@ -324,6 +331,7 @@ export type Database = {
           seo_title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contact_email?: string
           id?: string
@@ -350,6 +358,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -379,6 +388,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -404,6 +414,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -420,7 +431,56 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      public_contact: {
+        Row: {
+          email: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          email?: string | null
+        }
+        Update: {
+          email?: string | null
+        }
+        Relationships: []
+      }
+      public_profile: {
+        Row: {
+          bio: string | null
+          headline: string | null
+          id: string | null
+          intro: string | null
+          location: string | null
+          name: string | null
+          philosophy: string | null
+          profile_image_url: string | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          bio?: string | null
+          headline?: string | null
+          id?: string | null
+          intro?: string | null
+          location?: string | null
+          name?: string | null
+          philosophy?: string | null
+          profile_image_url?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          bio?: string | null
+          headline?: string | null
+          id?: string | null
+          intro?: string | null
+          location?: string | null
+          name?: string | null
+          philosophy?: string | null
+          profile_image_url?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       has_role: {
@@ -430,7 +490,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin"

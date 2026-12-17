@@ -5,7 +5,7 @@ import { ProjectsSection } from "@/components/site/ProjectsSection";
 import { ContactSection } from "@/components/site/ContactSection";
 import { Button } from "@/components/ui/button";
 const RESUME_URL = "/resume.pdf";
-import { experiencesQuery, profileQuery, publishedProjectsQuery, skillsQuery, socialLinksQuery, projectCategoriesQuery } from "@/lib/portfolio";
+import { experiencesQuery, publicContactQuery, publicProfileQuery, publishedProjectsQuery, skillsQuery, socialLinksQuery, projectCategoriesQuery } from "@/lib/portfolio";
 
 
 export const Route = createFileRoute("/")({
@@ -27,21 +27,22 @@ export const Route = createFileRoute("/")({
     ],
   }),
   loader: async ({ context }) => {
-    const [projects, profile, experiences, skills, links, categories] = await Promise.all([
+    const [projects, profile, contact, experiences, skills, links, categories] = await Promise.all([
       context.queryClient.ensureQueryData(publishedProjectsQuery),
-      context.queryClient.ensureQueryData(profileQuery),
+      context.queryClient.ensureQueryData(publicProfileQuery),
+      context.queryClient.ensureQueryData(publicContactQuery),
       context.queryClient.ensureQueryData(experiencesQuery),
       context.queryClient.ensureQueryData(skillsQuery),
       context.queryClient.ensureQueryData(socialLinksQuery),
       context.queryClient.ensureQueryData(projectCategoriesQuery),
     ]);
-    return { projects, profile, experiences, skills, links, categories };
+    return { projects, profile, contact, experiences, skills, links, categories };
   },
   component: Home,
 });
 
 function Home() {
-  const { projects, profile, experiences, skills, links, categories } = Route.useLoaderData();
+  const { projects, profile, contact, experiences, skills, links, categories } = Route.useLoaderData();
   const capabilities = skills.filter((skill) => skill.category !== "Tool");
   const tools = skills.filter((skill) => skill.category === "Tool");
 
@@ -93,7 +94,7 @@ function Home() {
           </ul>
         </div>
       </section>
-      <ContactSection profile={profile} links={links} />
+      <ContactSection email={contact?.email ?? ""} links={links} />
     </PublicLayout>
   );
 }

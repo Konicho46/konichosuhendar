@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
-import type { Profile, SocialLink } from "@/lib/portfolio";
+import type { SocialLink } from "@/lib/portfolio";
 import { supabase } from "@/integrations/supabase/client";
 
 const schema = z.object({
@@ -12,7 +12,7 @@ const schema = z.object({
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
-export function ContactSection({ profile, links }: { profile: Profile | null; links: SocialLink[] }) {
+export function ContactSection({ email, links }: { email: string; links: SocialLink[] }) {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -59,8 +59,8 @@ export function ContactSection({ profile, links }: { profile: Profile | null; li
             <div>
               <dt className="eyebrow">Email</dt>
               <dd className="mt-2">
-                <a href={`mailto:${profile?.email ?? ""}`} className="link-underline break-all text-base">
-                  {profile?.email}
+                <a href={`mailto:${email}`} className="link-underline break-all text-base">
+                  {email}
                 </a>
               </dd>
             </div>

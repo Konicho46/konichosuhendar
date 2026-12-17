@@ -7,6 +7,8 @@ export type ProjectSection = Tables<"project_sections">;
 export type Experience = Tables<"experiences">;
 export type Skill = Tables<"skills">;
 export type Profile = Tables<"profile">;
+export type PublicProfile = Tables<"public_profile">;
+export type PublicContact = Tables<"public_contact">;
 export type SocialLink = Tables<"social_links">;
 export type SiteSettings = Tables<"site_settings">;
 export type ProjectCategory = Tables<"project_categories">;
@@ -83,6 +85,18 @@ export const skillsQuery = queryOptions({
 export const profileQuery = queryOptions({
   queryKey: ["profile"],
   queryFn: () => unwrap<Profile>(supabase.from("profile").select("*").limit(1).maybeSingle()),
+});
+
+export const publicProfileQuery = queryOptions({
+  queryKey: ["profile", "public"],
+  queryFn: () =>
+    unwrap<PublicProfile>(supabase.from("public_profile").select("*").limit(1).maybeSingle()),
+});
+
+export const publicContactQuery = queryOptions({
+  queryKey: ["public-contact"],
+  queryFn: () =>
+    unwrap<PublicContact>(supabase.from("public_contact").select("*").limit(1).maybeSingle()),
 });
 
 export const socialLinksQuery = queryOptions({
