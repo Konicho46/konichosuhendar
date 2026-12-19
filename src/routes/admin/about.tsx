@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Plus, Trash2, Upload } from "lucide-react";
+import { FileText, Plus, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { AdminShell, btnGhost, btnPrimary, inputClass } from "@/components/admin/AdminShell";
 import {
   profileQuery,
   socialLinksQuery,
   uploadImage,
+  uploadResume,
   type Profile,
   type SocialLink,
 } from "@/lib/portfolio";
@@ -23,6 +24,7 @@ function AboutAdmin() {
   const { data: socials } = useQuery(socialLinksQuery);
   const [draft, setDraft] = useState<Profile | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [uploadingResume, setUploadingResume] = useState(false);
 
   useEffect(() => {
     if (profile && !draft) setDraft(profile);
@@ -39,6 +41,7 @@ function AboutAdmin() {
           bio: values.bio,
           philosophy: values.philosophy,
           profile_image_url: values.profile_image_url,
+          resume_url: values.resume_url,
           email: values.email,
           location: values.location,
         })
@@ -47,6 +50,7 @@ function AboutAdmin() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["profile"] });
+      queryClient.invalidateQueries({ queryKey: ["profile", "public"] });
       toast.success("Profile saved");
     },
     onError: (error: Error) => toast.error(error.message),
@@ -101,6 +105,23 @@ function AboutAdmin() {
       toast.error((error as Error).message);
     } finally {
       setUploading(false);
+    }
+  }
+
+  async function onResume(event: React.ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file || !draft) return;
+    setUploadingResume(true);
+    try {
+      const resumeUrl = await uploadResume(file);
+      setDraft((current) => current ? { ...current, resume_url: resumeUrl } : current);
+      toast.success("Resume uploaded — save profile to publish it");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Unable to upload this PDF");
+    } finally {
+      setUploadingResume(false);
     }
   }
 
@@ -181,6 +202,23 @@ function AboutAdmin() {
             onChange={(e) => setDraft({ ...draft, profile_image_url: e.target.value || null })}
           />
         </div>
+
+        <section className="rounded-lg border border-border p-4 sm:p-5" aria-labelledby="resume-title">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="min-w-0">
+              <h2 id="resume-title" className="eyebrow">Resume PDF</h2>
+              <p className="mt-2 text-sm text-muted-foreground">Upload a new PDF, then save your profile to update the public resume button.</p>
+              <a href={draft.resume_url || "/resume.pdf"} target="_blank" rel="noreferrer noopener" className="link-underline mt-3 inline-flex items-center gap-2 text-sm">
+                <FileText className="h-4 w-4" /> Open current resume
+              </a>
+            </div>
+            <label className={`${btnGhost} cursor-pointer ${uploadingResume ? "pointer-events-none opacity-60" : ""}`}>
+              <Upload className="h-4 w-4" />
+              {uploadingResume ? "Uploading PDF…" : "Upload PDF"}
+              <input type="file" accept="application/pdf,.pdf" className="hidden" disabled={uploadingResume} onChange={onResume} />
+            </label>
+          </div>
+        </section>
 
         <label className="block">
           <span className="eyebrow">Short intro (home page)</span>

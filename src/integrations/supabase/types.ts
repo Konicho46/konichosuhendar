@@ -124,6 +124,7 @@ export type Database = {
           name: string
           philosophy: string
           profile_image_url: string | null
+          resume_url: string | null
           updated_at: string
         }
         ComputedFields: never
@@ -137,6 +138,7 @@ export type Database = {
           name?: string
           philosophy?: string
           profile_image_url?: string | null
+          resume_url?: string | null
           updated_at?: string
         }
         Update: {
@@ -149,6 +151,7 @@ export type Database = {
           name?: string
           philosophy?: string
           profile_image_url?: string | null
+          resume_url?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -454,6 +457,7 @@ export type Database = {
           name: string | null
           philosophy: string | null
           profile_image_url: string | null
+          resume_url: string | null
           updated_at: string | null
         }
         ComputedFields: never
@@ -466,6 +470,7 @@ export type Database = {
           name?: string | null
           philosophy?: string | null
           profile_image_url?: string | null
+          resume_url?: string | null
           updated_at?: string | null
         }
         Update: {
@@ -477,6 +482,7 @@ export type Database = {
           name?: string | null
           philosophy?: string | null
           profile_image_url?: string | null
+          resume_url?: string | null
           updated_at?: string | null
         }
         Relationships: []

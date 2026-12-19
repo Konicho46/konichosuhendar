@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+import { validateResumePdf } from "@/lib/resume-upload";
 
 export type Project = Tables<"projects">;
 export type ProjectSection = Tables<"project_sections">;
@@ -156,6 +157,24 @@ async function uploadImageAsset(file: File) {
 export async function uploadImage(file: File) {
   const uploaded = await uploadImageAsset(file);
   return uploaded.url;
+}
+
+/** Uploads a validated PDF and returns a long-lived signed URL. */
+export async function uploadResume(file: File) {
+  await validateResumePdf(file);
+  const path = "resume/current.pdf";
+  const { error } = await supabase.storage.from("portfolio").upload(path, file, {
+    cacheControl: "3600",
+    contentType: "application/pdf",
+    upsert: true,
+  });
+  if (error) throw new Error(error.message);
+
+  const signed = await supabase.storage
+    .from("portfolio")
+    .createSignedUrl(path, 60 * 60 * 24 * 365 * 5);
+  if (signed.error) throw new Error(signed.error.message);
+  return signed.data.signedUrl;
 }
 
 export function slugify(value: string) {

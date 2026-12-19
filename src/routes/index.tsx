@@ -54,7 +54,7 @@ function Home() {
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{profile?.intro}</p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Button asChild size="lg" className="resume-cta group h-auto rounded-full px-7 py-3.5 mono-label">
-            <a href={RESUME_URL} target="_blank" rel="noreferrer noopener" aria-label="Open resume in a new tab">
+            <a href={profile?.resume_url || RESUME_URL} target="_blank" rel="noreferrer noopener" aria-label="Open resume in a new tab">
               <FileText className="h-4 w-4" />
               View Resume
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

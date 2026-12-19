@@ -36,6 +36,13 @@
       "when": 1797521139891,
       "tag": "0004_restrict_profile_public_access",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797666501091,
+      "tag": "0005_add_profile_resume_url",
+      "breakpoints": true
     }
   ]
 }
