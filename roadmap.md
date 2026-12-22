@@ -88,3 +88,7 @@
 - [x] Review the supplied PDF and replace the site's current resume file
 - [ ] Verify authenticated PDF upload and save from the admin CMS (requires an admin session)
 
+# Project slider image zoom
+- [ ] Add an enlarge viewer with smooth zoom and pan for project slider mockups
+- [ ] Verify zoom controls, close behavior, and mobile-sized viewer
+
